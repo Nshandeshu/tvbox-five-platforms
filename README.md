@@ -30,7 +30,8 @@ https://gh-proxy.org/https://raw.githubusercontent.com/Nshandeshu/tvbox-five-pla
 
 ## 如何更新
 
-- GitHub Actions 每 6 小时拉取一次上游（UTC 00:23、06:23、12:23、18:23；北京时间 02:23、08:23、14:23、20:23）。定时任务可能延迟。
+- 每 **4 天**同步一次上游，计划时间为 **北京时间 08:23（UTC 00:23）**。以 2027-01-01 为基准，每隔 4 个 UTC 日同步，不会在跨月时缩短间隔。GitHub 定时任务可能延迟或漏跑。
+- GitHub cron 不支持连续跨月的四天周期，因此工作流每天做一次轻量日期判断；只有到同步日才运行测试并拉取上游，其他日期跳过更新任务。
 - 修改 `selection.json`、脚本或工作流会自动更新；也能在 **Actions → Update five-platform subscription → Run workflow** 手动运行。
 - 按 key 筛选，按名单顺序输出；相对脚本地址改为上游完整 URL。脚本内部的相对 import 仍以其上游脚本地址解析。
 - 保留上游的 `spider`（含 MD5 后缀）和 `flags`；去掉其余站点、直播、壁纸、DNS、规则、广告设置和第三方解析。`parses` 默认为空，请在客户端配置你信任且有权使用的播放方式。
